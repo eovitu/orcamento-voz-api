@@ -1,5 +1,7 @@
 # API de orçamento por voz
 
+![Orçamento por voz](docs/capa.jpg)
+
 [![CI](https://github.com/eovitu/orcamento-voz-api/actions/workflows/java.yml/badge.svg)](https://github.com/eovitu/orcamento-voz-api/actions/workflows/java.yml)
 
 Você pergunta "Qual meu saldo?" em áudio, e a API responde em voz com os valores do banco.
