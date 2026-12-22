@@ -65,6 +65,21 @@ class ApiTest {
         mvc.perform(multipart("/api/assistente/audio").file(new MockMultipartFile("arquivo", "voz.wav", "audio/wav", new byte[10*1024*1024+1])))
             .andExpect(status().isBadRequest());
     }
+    @Test void recusaChamadaVindaDeOutroSite() throws Exception {
+        for (String origem : new String[]{"https://site-qualquer.example", "null", "http://localhost.evil.example"})
+            mvc.perform(get("/api/orcamento").header("Origin", origem)).andExpect(status().isForbidden());
+        mvc.perform(get("/api/orcamento").header("Origin", "http://localhost:8080")).andExpect(status().isOk());
+    }
+    @Test void recusaHostQueNaoELocal() throws Exception {
+        mvc.perform(get("/api/orcamento").with(r -> { r.setServerName("site-qualquer.example"); return r; }))
+            .andExpect(status().isForbidden());
+    }
+    @Test void errosDeRotaNaoViram500() throws Exception {
+        mvc.perform(get("/api/nao-existe")).andExpect(status().isNotFound());
+        mvc.perform(delete("/api/orcamento")).andExpect(status().isMethodNotAllowed());
+        mvc.perform(post("/api/transacoes").contentType(MediaType.TEXT_PLAIN).content("x"))
+            .andExpect(status().isUnsupportedMediaType());
+    }
     @Test void orcamentoVazioTemSaldoZero() throws Exception {
         mvc.perform(get("/api/orcamento")).andExpect(status().isOk()).andExpect(jsonPath("saldo").value(0));
     }

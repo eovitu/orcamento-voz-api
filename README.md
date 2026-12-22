@@ -84,14 +84,14 @@ ApiController -> AssistenteService -> Inteligencia
 
 ## Evidências de verificação
 
-- **17 testes**: REST, validações, persistência JPA em H2, precisão monetária, erros, orquestração e integração do adaptador.
+- **20 testes**: REST, validações, persistência JPA em H2, precisão monetária, erros, orquestração e integração do adaptador.
 - `SpringAiIntegracaoTest` executa as classes reais `OpenAiChatModel`, `OpenAiAudioTranscriptionModel` e `OpenAiAudioSpeechModel`, com HTTP simulado. O modelo simulado solicita a tool; o Spring AI executa a função, recebe o saldo e devolve a resposta para síntese.
 - Verificação manual do JAR: criação retornou um lançamento, consulta retornou `50.25` e o saldo permaneceu `50.25` após reiniciar usando H2 em arquivo. IA desativada retornou 503.
 - **Não verificado:** reconhecimento de áudio real, qualidade das respostas, voz real e integração remota com uma chave do provedor. Os bytes de áudio dos testes são artificiais e não devem ser reproduzidos.
 
 ## Limites e evolução
 
-Este projeto é local, monousuário e educacional. Não tem autenticação, isolamento por usuário, rate limiting, paginação ou idempotência para POST de lançamentos; repetir um POST cria outro lançamento. Não exponha o servidor em uma rede pública nem use dados pessoais. Segredos são lidos do ambiente; corpos de áudio e texto não são registrados pela aplicação. Antes de uso real: autenticação, autorização, isolamento, limites de custo/tempo, migrações, paginação, observabilidade sem dados sensíveis e testes de contrato com o provedor. O H2 e o armazenamento local substituem a necessidade de Docker para esta demonstração.
+Este projeto é local, monousuário e educacional. Não tem autenticação, isolamento por usuário, rate limiting, paginação ou idempotência para POST de lançamentos; repetir um POST cria outro lançamento. A API recusa com 403 chamadas vindas de outros sites (`Origin`) ou com `Host` de fora, para que uma página aberta no navegador não gaste sua cota de IA. Não exponha o servidor em uma rede pública nem use dados pessoais. Segredos são lidos do ambiente; corpos de áudio e texto não são registrados pela aplicação. Antes de uso real: autenticação, autorização, isolamento, limites de custo/tempo, migrações, paginação, observabilidade sem dados sensíveis e testes de contrato com o provedor. O H2 e o armazenamento local substituem a necessidade de Docker para esta demonstração.
 
 Referências: [Spring AI: ChatClient](https://docs.spring.io/spring-ai/reference/api/chatclient.html), [Tool Calling](https://docs.spring.io/spring-ai/reference/api/tools.html), [Spring Boot](https://docs.spring.io/spring-boot/).
 

@@ -2,6 +2,7 @@ package br.com.eovitu.voz;
 
 import java.util.Map;
 import org.springframework.http.*;
+import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
@@ -27,6 +28,8 @@ public class Erros {
     }
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String,String>> interno(Exception erro) {
+        if (erro instanceof ErrorResponse conhecido && conhecido.getStatusCode().is4xxClientError())
+            return ResponseEntity.status(conhecido.getStatusCode()).body(Map.of("erro", "Requisicao nao atendida"));
         return ResponseEntity.status(500).body(Map.of("erro", "Falha interna"));
     }
 }
