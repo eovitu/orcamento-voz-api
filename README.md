@@ -1,4 +1,8 @@
-# API de orçamento com reconhecimento de fala
+# API de orçamento por voz
+
+[![CI](https://github.com/eovitu/orcamento-voz-api/actions/workflows/java.yml/badge.svg)](https://github.com/eovitu/orcamento-voz-api/actions/workflows/java.yml)
+
+Você pergunta "Qual meu saldo?" em áudio, e a API responde em voz com os valores do banco.
 
 Projeto educacional para o desafio DIO **Desenvolvendo sua API Inteligente com Reconhecimento de Fala e Spring Boot**. Implementação própria com Java 21, Spring Boot 3.5.16 e Spring AI 1.1.8.
 
@@ -80,7 +84,7 @@ ApiController -> AssistenteService -> Inteligencia
                             OrcamentoService -> JPA -> H2
 ```
 
-`OrcamentoTools` consulta dados reais do banco local. É uma função somente de leitura: o modelo não cria, exclui ou altera lançamentos. A criação ocorre por REST explícito. Não há movimentação financeira real. A integração usa as classes do Spring AI; não é um parser de palavras-chave simulando IA.
+`OrcamentoTools` consulta dados reais do banco local. É uma função somente de leitura: o modelo não cria, exclui ou altera lançamentos. A criação ocorre por REST explícito. Não há movimentação financeira real.
 
 ## Evidências de verificação
 
@@ -91,8 +95,16 @@ ApiController -> AssistenteService -> Inteligencia
 
 ## Limites e evolução
 
-Este projeto é local, monousuário e educacional. Não tem autenticação, isolamento por usuário, rate limiting, paginação ou idempotência para POST de lançamentos; repetir um POST cria outro lançamento. A API recusa com 403 chamadas vindas de outros sites (`Origin`) ou com `Host` de fora, para que uma página aberta no navegador não gaste sua cota de IA. Não exponha o servidor em uma rede pública nem use dados pessoais. Segredos são lidos do ambiente; corpos de áudio e texto não são registrados pela aplicação. Antes de uso real: autenticação, autorização, isolamento, limites de custo/tempo, migrações, paginação, observabilidade sem dados sensíveis e testes de contrato com o provedor. O H2 e o armazenamento local substituem a necessidade de Docker para esta demonstração.
+O projeto foi feito para rodar no próprio computador, com um usuário e dados fictícios.
+
+- Não tem login, limite de uso nem paginação. Repetir um POST cria outro lançamento.
+- A API recusa com 403 chamadas vindas de outros sites (`Origin`) ou com `Host` de fora, para que uma página aberta no navegador não gaste sua cota de IA. Mesmo assim, não exponha o servidor em uma rede pública.
+- As chaves são lidas do ambiente. A aplicação não registra o conteúdo dos áudios e textos.
+
+Para uso real, faltam autenticação, dados separados por usuário, limite de custo, migrações versionadas e testes com o provedor.
 
 Referências: [Spring AI: ChatClient](https://docs.spring.io/spring-ai/reference/api/chatclient.html), [Tool Calling](https://docs.spring.io/spring-ai/reference/api/tools.html), [Spring Boot](https://docs.spring.io/spring-boot/).
 
-Autor: [eovitu](https://github.com/eovitu).
+## Autor
+
+Victor Hugo Araujo: [LinkedIn](https://www.linkedin.com/in/eovitu) · [Portfólio](https://eovitu.com.br)
